@@ -1,0 +1,575 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{array}
+\usepackage{booktabs}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[hidelinks]{hyperref}
+\usepackage[capitalise]{cleveref}
+\setlength{\emergencystretch}{1.6em}
+\hypersetup{pdftitle={Noise sensitivity of random walks on groups of polynomial growth},
+  pdfauthor={Yitzchak Shmalo}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\crefname{theorem}{Theorem}{Theorems}
+\crefname{lemma}{Lemma}{Lemmas}
+\crefname{proposition}{Proposition}{Propositions}
+\crefname{corollary}{Corollary}{Corollaries}
+\crefname{example}{Example}{Examples}
+\crefname{section}{Section}{Sections}
+\crefname{table}{Table}{Tables}
+
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\Ent}{\operatorname{H}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+
+\title{Noise sensitivity of random walks on groups of polynomial growth}
+\author{Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of
+Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel.}}
+\date{December 22, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A random walk on a group is $\ell^1$-noise sensitive if, when each step is resampled independently with a fixed positive probability, the old and the new position at time $n$ are asymptotically independent in total variation. We decide this property for walks with finitely supported steps and entropy $o(\sqrt n)$, in particular on all groups of polynomial growth. Let $H$ be the subgroup of elements that can be reached at multiples of the period. The walk is $\ell^1$-noise sensitive if and only if $H$ has no nonzero homomorphism to $\mathbb R$. If there is none, the distance to independence is $O(h_n^2/n)$, where $h_n$ is the entropy at time $n$. For aperiodic walks on virtually abelian groups the criterion is due to Brieussel and Tanaka. On a group $G$ of polynomial growth all such walks are noise sensitive if and only if $G/G''$ is finite. Symmetric walks on infinite groups of polynomial growth are also entropy noise sensitive.
+\end{abstract}
+
+\noindent\emph{2020 Mathematics Subject Classification.} 60B15, 60G50, 20F65, 94A17.
+
+\noindent\emph{Keywords.} Random walk on a group, noise sensitivity, entropy, polynomial growth, total variation.
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{The question}
+Let $G$ be a countable group and $\mu$ a probability measure on $G$ with finite support $S$, such that $S$ generates $G$ as a semigroup. The random walk with step distribution $\mu$ is $X_n=s_1s_2\cdots s_n$, where $s_1,s_2,\dots$ are independent with law $\mu$. For $\rho\in[0,1]$ let $r_i=s_i$ with probability $1-\rho$, and let $r_i$ be a new independent sample of $\mu$ with probability $\rho$, independently for each $i$. Put $Y_n=r_1r_2\cdots r_n$. We write $\mu_n$ for the law of $X_n$, which is also the law of $Y_n$, and $\pi_n^\rho$ for the law of the pair $(X_n,Y_n)$. Benjamini and Brieussel~\cite{BB} call the walk \emph{$\ell^1$-noise sensitive} if
+\begin{equation}\label{eq:def}
+ \norm{\pi_n^\rho-\mu_n\otimes\mu_n}_1\to0\qquad\text{for every }\rho\in(0,1).
+\end{equation}
+Here $\norm{\cdot}_1$ is the $\ell^1$ norm, which is twice the total variation distance. The question was also discussed by Kalai~\cite{Kalai}.
+
+Benjamini and Brieussel found two obstructions \cite[Theorem 1.1]{BB}. A walk is not $\ell^1$-noise sensitive if $G$ has a nonzero homomorphism to $\ZZ$, and it is not $\ell^1$-noise sensitive if it has nonconstant bounded harmonic functions. They also showed that on the infinite dihedral group the simple random walk is not noise sensitive and the lazy simple random walk is \cite[Theorem 1.4]{BB}, so the property depends on $\mu$. They asked whether a walk without nonconstant bounded harmonic functions, on a group of which no finite index subgroup maps onto $\ZZ$, is always $\ell^1$-noise sensitive \cite[Question 1.5]{BB}, and conjectured this for the first Grigorchuk group \cite[Conjecture 1.6]{BB}. Among the open problems in \cite[Section 8]{BB} are the following.
+\begin{enumerate}
+\item[(Q1)] Which virtually abelian or, more generally, nilpotent groups are $\ell^1$-noise sensitive, and for which measures?
+\item[(Q2)] Find groups that are \emph{strongly} $\ell^1$-noise sensitive, that is, noise sensitive for every finitely supported generating measure.
+\item[(Q3)] If $\rho=\rho(n)$ depends on $n$, how small may it be?
+\end{enumerate}
+
+Tanaka~\cite{Tanaka} proved noise sensitivity for natural walks on affine Weyl groups. Brieussel and Tanaka \cite[Theorem 1.1]{BT} then treated virtually abelian groups: an aperiodic walk with finite second moment on a finitely generated virtually abelian group $G$ is $\ell^1$-noise sensitive if and only if $G$ has no nonzero homomorphism to $\ZZ$. Their proof rests on a local central limit theorem, with a formula for the covariance matrix of the limit. In the opposite direction, Tanaka~\cite{TanakaHyp} and B\'enard and Tanaka~\cite{BeT} showed that walks on non-elementary hyperbolic groups are far from noise sensitive. For the first Grigorchuk group, the projections of $X_n$ and $Y_n$ to one orbit on the boundary of the tree are asymptotically independent \cite{ShmGrig}; Conjecture 1.6 of~\cite{BB} is open.
+
+\subsection{Results}
+Let $d$ be the period of the walk, that is, the greatest common divisor of all $m\ge1$ with $\mu_m(e)>0$. Let $H$ be the set of elements that can be reached at times divisible by $d$. By \cref{lem:H} below $H$ is a normal subgroup, $G/H$ is cyclic of order $d$, and $H=G$ if the walk is aperiodic. If $\mu$ is symmetric, then $H$ is the subgroup generated by the products of two elements of $S$. By a \emph{real character} of a group we mean a homomorphism to $(\RR,+)$. A finitely generated group has a nonzero real character if and only if it has a homomorphism onto $\ZZ$. We write $\Ent$ for the Shannon entropy, with natural logarithms, of a random variable or of its law, and $h_n=\Ent(\mu_n)$.
+
+\begin{theorem}\label{thm:main}
+Suppose that $H$ has no nonzero real character. There is a constant $C$, depending only on $\mu$, such that for all $n\ge1$ and $\rho\in(0,1]$
+\begin{equation}\label{eq:main}
+ \norm{\pi_n^\rho-\mu_n\otimes\mu_n}_1\le C\,\frac{1-\rho}{\rho}\,\frac{h_n^2}{n}.
+\end{equation}
+\end{theorem}
+
+\begin{theorem}\label{thm:char}
+Suppose that $H$ has a nonzero real character. Then for every $\rho\in(0,1)$
+\[
+ \liminf_{n\to\infty}\norm{\pi_n^\rho-\mu_n\otimes\mu_n}_1\ge\frac2\pi\arcsin(1-\rho),
+ \quad\text{and}\quad
+ \lim_{\rho\to0}\,\liminf_{n\to\infty}\norm{\pi_n^\rho-\mu_n\otimes\mu_n}_1=2 .
+\]
+\end{theorem}
+
+If $G$ itself has a nonzero real character, the failure of noise sensitivity is \cite[Theorem 1.1]{BB}, and for virtually abelian $G$ the second statement is part of \cite[Theorem 1.2]{BT}. That the period matters was seen in both papers for the infinite dihedral group. We include the short proof because here the character is defined only on $H$. The two theorems give the following criterion.
+
+\begin{corollary}\label{cor:dich}
+Suppose that $h_n=o(\sqrt n)$. The walk is $\ell^1$-noise sensitive if and only if $H$ has no nonzero real character. In particular, if no finite index subgroup of $G$ maps onto $\ZZ$, then the walk is $\ell^1$-noise sensitive.
+\end{corollary}
+
+If $G$ has polynomial growth, then $h_n\le C\log(n+1)$, because $X_n$ lies in a ball of radius $Cn$. So \cref{cor:dich} answers (Q1) for walks with finitely supported steps, on all groups of polynomial growth, and \eqref{eq:main} gives the rate $(\log n)^2/n$. For lazy walks on affine Weyl groups a bound of order $(\log n)^m/\sqrt n$ with some integer $m$ was proved in \cite[Theorem 4.1]{Tanaka}. For virtually abelian groups the case $d=1$ is contained in~\cite{BT}.
+
+The last sentence of \cref{cor:dich} answers \cite[Question 1.5]{BB} when $h_n=o(\sqrt n)$. This part has no content for polynomial growth. An infinite group of polynomial growth is virtually nilpotent by Gromov's theorem~\cite{Gromov} and so has a finite index subgroup that maps onto $\ZZ$. We do not know a group of superpolynomial growth with $h_n=o(\sqrt n)$. On groups of exponential growth it is an open problem whether $h_n\ge c\sqrt n$ always holds, see \cite[Section 3.2]{Zheng} and \cite[Section 6]{Gournay}. Blachar~\cite{Blachar} proved that if $G$ is not virtually nilpotent and $\mu$ is symmetric, then $h_n/\log n\to\infty$, with a rate that depends only on the smallest value of $\mu$ on its support. For the first Grigorchuk group we do not know whether $h_n=o(\sqrt n)$ and draw no conclusion about it.
+
+The second corollary concerns (Q2). Let $G'=[G,G]$ and $G''=[G',G']$.
+
+\begin{corollary}\label{cor:strong}
+Let $G$ be a finitely generated group. If $G/G''$ is infinite, then some finitely supported probability measure on $G$, whose support generates $G$ as a semigroup, defines a walk that is not $\ell^1$-noise sensitive. If $G$ has polynomial growth and $G/G''$ is finite, then $G$ is strongly $\ell^1$-noise sensitive.
+\end{corollary}
+
+\Cref{ex:strong} gives two infinite groups that are strongly $\ell^1$-noise sensitive: a crystallographic group in dimension three, and a group that is virtually nilpotent and not virtually abelian. These groups have finite index subgroups that map onto $\ZZ$, so such subgroups do not always prevent noise sensitivity.
+
+For symmetric walks on groups of polynomial growth we can say more. The growth degree $D$ of $G$ is the integer for which the balls of radius $r$ have between $cr^D$ and $Cr^D$ elements for $r\ge1$; it exists by the theorems of Gromov~\cite{Gromov} and Bass~\cite{Bass}.
+
+\begin{theorem}\label{thm:poly}
+Let $G$ be an infinite group of polynomial growth of degree $D$, and let $\mu$ be symmetric. There is a constant $C$, depending only on $\mu$, such that for all $n\ge1$ and $\rho\in(0,1]$ the mutual information of $X_n$ and $Y_n$ satisfies
+\begin{equation}\label{eq:mi}
+ h_n-\Ent(Y_n\mid X_n)\le\frac D2\log\frac1\rho+C .
+\end{equation}
+If moreover $H$ has no nonzero real character, then
+\begin{equation}\label{eq:polyrate}
+ \norm{\pi_n^\rho-\mu_n\otimes\mu_n}_1\le C\,\frac{1-\rho}{\rho}\,\log\Bigl(\frac2\rho\Bigr)\,\frac{\log(n+1)}n .
+\end{equation}
+\end{theorem}
+
+Benjamini and Brieussel call a walk \emph{entropy noise sensitive} if $\Ent(Y_n\mid X_n)/h_n\to1$ for every $\rho\in(0,1)$, and conjecture that this holds if and only if there are no nonconstant bounded harmonic functions \cite[Conjecture 1.7]{BB}. They proved it for finitely generated abelian groups \cite[Proposition 5.2]{BB}. Since $h_n\to\infty$ on an infinite group, \eqref{eq:mi} shows that every finitely supported symmetric walk on an infinite group of polynomial growth is entropy noise sensitive, also when it is not $\ell^1$-noise sensitive. In the $\ell^1$-noise sensitive case this also follows from~\cite{ShmTV}, where it is shown that $\ell^1$-noise sensitivity implies entropy noise sensitivity.
+
+The dependence on $\rho$ in \eqref{eq:main} gives a partial answer to (Q3).
+
+\begin{corollary}\label{cor:window}
+Let $G$ be an infinite group of polynomial growth, let $\mu$ be symmetric, and suppose that $H$ has no nonzero real character. Let $\rho_n\in(0,1]$. If $n\rho_n/(\log n)^2\to\infty$, then $\norm{\pi_n^{\rho_n}-\mu_n\otimes\mu_n}_1\to0$. If this norm tends to $0$, then $n\rho_n\to\infty$.
+\end{corollary}
+
+\subsection{The idea of the proof}
+If $\lambda$ is a probability measure on $G$ and $g\in G$, then $\norm{\lambda*\delta_g-\lambda}_1$ measures how much $\lambda$ changes under a translation. It has been known since the work of Kaimanovich and Vershik~\cite{KV} that for $\lambda=\mu_n$ this quantity is controlled by the increment of the entropy; see also \cite{BDKY,Ozawa,Gournay}. By Pinsker's inequality its square is at most a constant times $h_{n+1}-h_n\le h_{n+1}/(n+1)$, if $\mu(e)>0$ and $\mu(g)>0$. We compare $\pi^\rho_n$ and $\mu_n\otimes\mu_n$ by changing the steps one at a time. The one-step laws $\pi_1^\rho$ and $\mu\otimes\mu$ have the same marginals. Suppose that $d=1$ and $\Delta=\pi_1^\rho-\mu\otimes\mu$. Then $\Delta$ is a combination of the products $(\delta_s-\delta_e)\otimes(\delta_t-\delta_e)$, and
+\begin{equation}\label{eq:tele}
+ \pi^\rho_n-\mu_n\otimes\mu_n=\sum_{j+k=n-1}\pi_j^\rho*\Delta*(\mu_k\otimes\mu_k).
+\end{equation}
+Smoothing on the right gains a factor $h_{k+1}/(k+1)$, one square root for each coordinate. The sum of these factors over $k$ does not tend to $0$, and the assumption on $H$ has not been used yet. Two observations close the gap.
+
+The first is algebraic. If $H$ has no nonzero real character, then in the real group algebra every difference $\delta_s-\delta_e$ with $s\in H$ is a finite combination of products $(\delta_g-\delta_e)*(\delta_h-\delta_e)$. This is the statement that the augmentation ideal $I$ of $\RR[H]$ satisfies $I=I^2$. So $\Delta$ is a combination of products of two mixed differences, and one of them can be used to smooth $\pi^\rho_j$ on the left.
+
+The second is that $\pi_j^\rho$ is smoothed by a mixed difference as well as a product measure is. Reveal the steps that are not resampled. Given this information $X_j$ and $Y_j$ are independent, with random laws $\lambda$ and $\lambda'$, and by the Cauchy--Schwarz inequality, for $g,g'\in H$,
+\begin{equation}\label{eq:mixed}
+ \norm{\pi_j^\rho*\bigl((\delta_g-\delta_e)\otimes(\delta_{g'}-\delta_e)\bigr)}_1
+ \le\EE\bigl[\norm{\lambda*(\delta_g-\delta_e)}_1\norm{\lambda'*(\delta_{g'}-\delta_e)}_1\bigr]
+ \le\frac{C}{\rho}\,(a_{j+1}-a_j).
+\end{equation}
+Here $a_j$ is the mean entropy of $\lambda$, and $a_j\le h_j$. The increments of $a_j$ are nonincreasing and have sum at most $h_n$, and with \eqref{eq:tele} this gives \eqref{eq:main}. The factor $1/\rho$, instead of a higher power, comes from resampling one step at a time and generating $H$ by conjugates of the elements $ss_0^{-1}$ with $s,s_0\in S$.
+
+\Cref{sec:H} contains the facts about $H$, and \cref{sec:entropy} the estimate \eqref{eq:mixed}. \Cref{thm:main} is proved in \cref{sec:main}, \cref{thm:char} and the corollaries in \cref{sec:char}, and \cref{thm:poly} in \cref{sec:poly}. \Cref{sec:examples} contains examples and exact values for the infinite dihedral group.
+
+\section{The subgroup \texorpdfstring{$H$}{H}}\label{sec:H}
+Throughout, $\mu$ and $S$ are as in \cref{sec:intro}, and $S^m$ is the set of products of $m$ elements of $S$. We fix an element $s_0\in S$, and for $s\in S$ and $i\ge0$ we put
+\begin{equation}\label{eq:ci}
+ c_i(s)=s_0^{\,i}\,s\,s_0^{-1}\,s_0^{-i}.
+\end{equation}
+
+\begin{lemma}\label{lem:H}
+\begin{enumerate}
+\item[(i)] There is a homomorphism $\tau$ from $G$ onto $\ZZ/d$ with $\tau(s)=1$ for all $s\in S$. Its kernel is $H=\bigcup_{m\ge1}S^{dm}$. For each $g\in H$ we have $g\in S^{dm}$ for all large $m$.
+\item[(ii)] $H$ is finitely generated, and it is generated by the elements $c_i(s)$ with $s\in S$ and $i\ge0$.
+\item[(iii)] If $\mu$ is symmetric, then $d\in\{1,2\}$ and $H$ is generated by $S^2$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(i) The set $M=\{m\ge1:e\in S^m\}$ is not empty, since $S$ generates $G$ as a semigroup, and it is closed under addition. So it contains all large multiples of its greatest common divisor $d$. If $g\in S^m\cap S^{m'}$ and $g^{-1}\in S^r$, then $m+r$ and $m'+r$ are in $M$, and $d$ divides $m-m'$. Hence $\tau(g)=m\bmod d$ for $g\in S^m$ is well defined, and it is a homomorphism. Its kernel is $\bigcup_mS^{dm}$. If $g\in S^{dm}$, then $g=ge\in S^{dm+dk}$ for all large $k$.
+
+(ii) The subgroup $H$ has finite index in the finitely generated group $G$, so it is finitely generated. We have $\tau(c_i(s))=0$, so $c_i(s)\in H$. Let $P$ be the subgroup generated by all $c_i(s)$. From \eqref{eq:ci},
+\begin{equation}\label{eq:word}
+ s_1s_2\cdots s_m=c_0(s_1)\,c_1(s_2)\cdots c_{m-1}(s_m)\,s_0^{\,m}\qquad(s_1,\dots,s_m\in S).
+\end{equation}
+For large $k$ the identity is in $S^{dk}$ and in $S^{d(k+1)}$, so \eqref{eq:word} gives $s_0^{dk},s_0^{d(k+1)}\in P$ and hence $s_0^d\in P$. Now \eqref{eq:word} shows $S^{dm}\subset P$ for all $m$, and $H=P$ by (i).
+
+(iii) Since $e=ss^{-1}\in S^2$, the period divides $2$. If $d=2$ the claim is contained in (i). If $d=1$, then $H=G$ and $e\in S^{2k+1}$ for some $k$. So $s=se\in S^{2k+2}$ for every $s\in S$, and $S^2$ generates $G$.
+\end{proof}
+
+We write $*$ for the convolution of finitely supported or summable functions on a group and identify the group algebra $\RR[H]$ with the finitely supported functions on $H$. For $g\in H$ let
+\begin{equation}\label{eq:Dg}
+ D_g=\delta_g-\delta_e .
+\end{equation}
+
+\begin{lemma}\label{lem:I2}
+Suppose that $H$ has no nonzero real character. Then every $D_g$ with $g\in H$ is a finite linear combination, with real coefficients, of products $D_u*D_v$ with $u,v\in H$.
+\end{lemma}
+\begin{proof}
+Let $I$ be the linear span of all $D_g$, and $I^2$ the span of all products $D_u*D_v$. We have
+\[
+ D_{gh}=D_g+D_h+D_g*D_h .
+\]
+So $g\mapsto D_g+I^2$ is a homomorphism from $H$ to the vector space $I/I^2$. If it were not zero, its composition with a linear functional would be a nonzero real character of $H$.
+\end{proof}
+
+\begin{lemma}\label{lem:Delta}
+Suppose that $H$ has no nonzero real character, and let
+\begin{equation}\label{eq:Delta}
+ \Delta_\rho=\pi_d^\rho-\mu_d\otimes\mu_d .
+\end{equation}
+There are finitely many quadruples $(g_i,g_i',u_i,u_i')\in H^4$, depending only on $\mu$, and coefficients $\theta_i(\rho)$ with $|\theta_i(\rho)|\le C(1-\rho)$, such that
+\[
+ \Delta_\rho=\sum_i\theta_i(\rho)\,(D_{g_i}\otimes D_{g_i'})*(D_{u_i}\otimes D_{u_i'}).
+\]
+\end{lemma}
+\begin{proof}
+The measure $\Delta_\rho$ is supported on the finite set $S^d\times S^d\subset H\times H$, and both its marginals vanish. So
+\[
+ \Delta_\rho=\sum_{s,t\in S^d}\Delta_\rho(s,t)\,\delta_s\otimes\delta_t=\sum_{s,t\in S^d}\Delta_\rho(s,t)\,D_s\otimes D_t ,
+\]
+because the three other sums that arise from expanding $D_s\otimes D_t$ contain a marginal of $\Delta_\rho$. The coefficient $\Delta_\rho(s,t)$ is a polynomial in $\rho$ that vanishes for $\rho=1$, so it is at most $C(1-\rho)$ in absolute value on $[0,1]$. By \cref{lem:I2} we have $D_s=\sum_ac_a\,D_{g_a}*D_{u_a}$ and $D_t=\sum_bc_b'\,D_{g_b'}*D_{u_b'}$, and
+\[
+ (D_{g_a}*D_{u_a})\otimes(D_{g_b'}*D_{u_b'})=(D_{g_a}\otimes D_{g_b'})*(D_{u_a}\otimes D_{u_b'}).\qedhere
+\]
+\end{proof}
+
+\section{Entropy and smoothing}\label{sec:entropy}
+
+\subsection{Marks}
+Let $\varepsilon\in(0,1]$. A \emph{mark} is an element of $S\cup\{*\}$. Let $\omega=(\omega_1,\omega_2,\dots)$ be a sequence of independent marks, where $\omega_i=*$ with probability $\varepsilon$ and $\omega_i=s$ with probability $(1-\varepsilon)\mu(s)$. We put $\beta(*)=\mu$ and $\beta(s)=\delta_s$, and define the random probability measure
+\begin{equation}\label{eq:lambda}
+ \lambda_n^\omega=\beta(\omega_1)*\beta(\omega_2)*\cdots*\beta(\omega_n),\qquad\lambda_0^\omega=\delta_e .
+\end{equation}
+Let
+\begin{equation}\label{eq:an}
+ a_n=\EE\,\Ent(\lambda_n^\omega),\qquad\alpha_n=a_{n+1}-a_n .
+\end{equation}
+These numbers depend on $\varepsilon$ and $\mu$.
+
+\begin{lemma}\label{lem:marks}
+Let $\varepsilon=\rho/2$ with $\rho\in(0,1]$. There are two sequences of marks $\omega$, $\omega'$, each with the law described above but not independent of each other, such that $\pi_n^\rho=\EE\bigl[\lambda_n^\omega\otimes\lambda_n^{\omega'}\bigr]$ for all $n$.
+\end{lemma}
+\begin{proof}
+The law $\pi_1^\rho$ of $(s_1,r_1)$ is $(1-\rho)\mu_{\mathrm{diag}}+\rho\,\mu\otimes\mu$, where $\mu_{\mathrm{diag}}$ is the image of $\mu$ under $s\mapsto(s,s)$. Let $(\omega_i,\omega_i')=(*,*)$ with probability $\rho/2$, and otherwise let $(\omega_i,\omega_i')\in S\times S$ have the law $\sigma$ given by $(1-\rho/2)\sigma=(1-\rho)\mu_{\mathrm{diag}}+\frac\rho2\mu\otimes\mu$, independently for different $i$. Both marginals of $\sigma$ are equal to $\mu$, so $\omega$ and $\omega'$ have the law described above, and
+\[
+ \EE[\beta(\omega_i)\otimes\beta(\omega_i')]=\tfrac\rho2\,\mu\otimes\mu+\bigl(1-\tfrac\rho2\bigr)\sigma=\pi_1^\rho .
+\]
+Since $\pi_n^\rho$ is the $n$-fold convolution power of $\pi_1^\rho$ on $G\times G$, the claim follows from independence.
+\end{proof}
+
+In words: given the marks, $X_n$ and $Y_n$ are independent with laws $\lambda_n^\omega$ and $\lambda_n^{\omega'}$. Steps of which both values are known are replaced by constants. Half of the resampled steps are also revealed. This keeps the probability that $\omega_i=s$ at least $\mu(s)/2$ for all $\rho\in(0,1]$.
+
+\subsection{Increments of the mean entropy}
+\begin{lemma}\label{lem:inc}
+Let $\varepsilon\in(0,1]$.
+\begin{enumerate}
+\item[(i)] $0\le a_n\le h_n$, and $h_n$ is nondecreasing.
+\item[(ii)] $\alpha_0\ge\alpha_1\ge\alpha_2\ge\dots\ge0$. Hence $\alpha_n\le a_{n+1}/(n+1)$.
+\item[(iii)] There is a constant $C$, depending only on $\mu$, such that for all $s,s'\in S$ and $n\ge0$
+\[
+ \EE\norm{\lambda_n^\omega*(\delta_s-\delta_{s'})}_1^2\le\frac{C}{\varepsilon}\,\alpha_n .
+\]
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(i) We have $\EE\lambda_n^\omega=\mu_n$, and entropy is concave. The entropy of a convolution of two probability measures is at least the entropy of each factor.
+
+(ii) By stationarity of the marks we may write $\lambda_{n+1}^\omega=\beta(\omega_1)*\lambda$, where $\lambda=\beta(\omega_2)*\dots*\beta(\omega_{n+1})$ has the same law as $\lambda_n^\omega$. If $\omega_1\ne*$, then $\Ent(\lambda_{n+1}^\omega)=\Ent(\lambda)$. So
+\[
+ \alpha_n=\varepsilon\,\EE J(\lambda),\qquad J(\lambda)=\Ent(\mu*\lambda)-\Ent(\lambda).
+\]
+Let $\xi$ and $Z$ be independent with laws $\mu$ and $\lambda$. Then $J(\lambda)$ is the mutual information of $\xi$ and $\xi Z$, since $\Ent(\xi Z\mid\xi)=\Ent(\lambda)$. In particular $J(\lambda)\ge0$. If $Z'$ is independent of $(\xi,Z)$ and has law $\beta(\omega_{n+2})$, then by the data processing inequality the mutual information of $\xi$ and $\xi ZZ'$ is at most that of $\xi$ and $\xi Z$. So $J(\lambda*\beta(\omega_{n+2}))\le J(\lambda)$, and taking expectations we get $\alpha_{n+1}\le\alpha_n$. Finally $a_{n+1}=\alpha_0+\dots+\alpha_n\ge(n+1)\alpha_n$, as $a_0=0$.
+
+(iii) Now write $\lambda_{n+1}^\omega=\lambda*\beta(\omega_{n+1})$ with $\lambda=\lambda_n^\omega$. As before only $\omega_{n+1}=*$ contributes, and
+\[
+ \alpha_n=\varepsilon\,\EE\bigl[\Ent(\lambda*\mu)-\Ent(\lambda)\bigr]
+ =\varepsilon\,\EE\sum_{s\in S}\mu(s)\,\mathrm D(\lambda*\delta_s\,\|\,\lambda*\mu),
+\]
+where $\mathrm D$ is the relative entropy. By Pinsker's inequality $\mathrm D(\nu\|\nu')\ge\frac12\norm{\nu-\nu'}_1^2$, so $\EE\norm{\lambda*\delta_s-\lambda*\mu}_1^2\le2\alpha_n/(\varepsilon\mu(s))$ for each $s\in S$. The claim follows from $\norm{x+y}_1^2\le2\norm x_1^2+2\norm y_1^2$.
+\end{proof}
+
+For $\varepsilon=1$ all marks are equal to $*$ and $a_n=h_n$. So \cref{lem:inc} contains the known fact that the increments of $h_n$ are nonincreasing.
+
+\begin{lemma}\label{lem:smooth}
+For every $g\in H$ there is a constant $C_g$, depending only on $\mu$ and $g$, such that for all $\varepsilon\in(0,\frac12]$ and $n\ge0$
+\[
+ \EE\norm{\lambda_n^\omega*D_g}_1^2\le\frac{C_g}{\varepsilon}\,\alpha_n .
+\]
+\end{lemma}
+\begin{proof}
+Let $f(g)=\bigl(\EE\norm{\lambda_n^\omega*D_g}_1^2\bigr)^{1/2}$. Convolution with $\delta_h$ on the right does not change the $\ell^1$ norm. From $D_{gh}=D_g*\delta_h+D_h$ and $D_{g^{-1}}=-D_g*\delta_{g^{-1}}$ and Minkowski's inequality we get $f(gh)\le f(g)+f(h)$ and $f(g^{-1})=f(g)$. By \cref{lem:H}(ii) it is enough to prove the claim for $g=c_i(s)$ with $s\in S$ and $i\ge0$. In this case
+\[
+ D_g=\delta_{s_0^i}*(\delta_s-\delta_{s_0})*\delta_{s_0^{-i-1}},\qquad
+ \norm{\lambda_n^\omega*D_g}_1=\norm{\lambda_n^\omega*\delta_{s_0^i}*(\delta_s-\delta_{s_0})}_1 .
+\]
+Let $A$ be the event that $\omega_{n+1}=\dots=\omega_{n+i}=s_0$. It is independent of $\lambda_n^\omega$ and has probability at least $(\mu(s_0)/2)^i$, since $\varepsilon\le\frac12$. On $A$ we have $\lambda_n^\omega*\delta_{s_0^i}=\lambda_{n+i}^\omega$. So
+\[
+ \Bigl(\frac{\mu(s_0)}2\Bigr)^i\,\EE\norm{\lambda_n^\omega*D_g}_1^2
+ \le\EE\norm{\lambda_{n+i}^\omega*(\delta_s-\delta_{s_0})}_1^2\le\frac C\varepsilon\,\alpha_{n+i}\le\frac C\varepsilon\,\alpha_n
+\]
+by \cref{lem:inc}(iii) and (ii).
+\end{proof}
+
+\subsection{Consequences for the two walks}
+From now on $a_n$ and $\alpha_n$ are the numbers in \eqref{eq:an} with $\varepsilon=\rho/2$. Let $\check\mu(s)=\mu(s^{-1})$. This measure has the same period as $\mu$, the same subgroup $H$, and its convolution powers have the same entropies $h_n$. We write $\hat a_n$ and $\hat\alpha_n=\hat a_{n+1}-\hat a_n$ for the numbers in \eqref{eq:an} with $\check\mu$ in place of $\mu$ and with $\varepsilon=\frac12$. They do not depend on $\rho$.
+
+\begin{lemma}\label{lem:two}
+Let $g,g'\in H$. There is a constant $C$, depending only on $\mu,g,g'$, such that for all $n\ge0$ and $\rho\in(0,1]$
+\begin{align}
+ \norm{\pi_n^\rho*(D_g\otimes D_{g'})}_1&\le\frac C\rho\,\alpha_n,\label{eq:left}\\
+ \norm{(D_g\otimes D_{g'})*(\mu_n\otimes\mu_n)}_1&\le C\,\hat\alpha_n .\label{eq:right}
+\end{align}
+\end{lemma}
+\begin{proof}
+By \cref{lem:marks} the left side of \eqref{eq:left} is at most $\EE\bigl[\norm{\lambda_n^\omega*D_g}_1\norm{\lambda_n^{\omega'}*D_{g'}}_1\bigr]$. Now use the Cauchy--Schwarz inequality and \cref{lem:smooth} for $\omega$ and for $\omega'$.
+
+The left side of \eqref{eq:right} is $\norm{D_g*\mu_n}_1\norm{D_{g'}*\mu_n}_1$. The map $x\mapsto x^{-1}$ turns $D_g*\mu_n$ into $\check\mu_n*D_{g^{-1}}$, where $\check\mu_n$ is the $n$-fold convolution power of $\check\mu$. With marks for $\check\mu$ and $\varepsilon=\frac12$ we have $\check\mu_n=\EE\lambda_n^\omega$, so by Jensen's inequality and \cref{lem:smooth}
+\[
+ \norm{\check\mu_n*D_{g^{-1}}}_1^2\le\EE\norm{\lambda_n^\omega*D_{g^{-1}}}_1^2\le C\,\hat\alpha_n .
+\]
+The same holds for $g'$.
+\end{proof}
+
+\section{Proof of \texorpdfstring{\cref{thm:main}}{Theorem 1}}\label{sec:main}
+If $\mu$ is a point mass, then $\pi_n^\rho=\mu_n\otimes\mu_n$ and there is nothing to prove. Otherwise $h_n\ge h_1>0$ for all $n\ge1$. Constants $C$ in this section depend only on $\mu$.
+
+Write $n=dm+r$ with $0\le r<d$. We first prove
+\begin{equation}\label{eq:block}
+ \norm{\pi_{dm}^\rho-\mu_{dm}\otimes\mu_{dm}}_1\le C\,\frac{1-\rho}\rho\sum_{j+k=m-1}\alpha_{dj}\,\hat\alpha_{dk} .
+\end{equation}
+With $\Delta_\rho$ from \eqref{eq:Delta} we have
+\[
+ \pi_{dm}^\rho-\mu_{dm}\otimes\mu_{dm}=\sum_{j+k=m-1}\pi_{dj}^\rho*\Delta_\rho*(\mu_{dk}\otimes\mu_{dk}).
+\]
+We insert the representation of $\Delta_\rho$ in \cref{lem:Delta}. By $\norm{F*F'}_1\le\norm F_1\norm{F'}_1$ and \cref{lem:two}, each term is at most
+\[
+ C(1-\rho)\,\norm{\pi_{dj}^\rho*(D_{g_i}\otimes D_{g_i'})}_1\,\norm{(D_{u_i}\otimes D_{u_i'})*(\mu_{dk}\otimes\mu_{dk})}_1\le C\,\frac{1-\rho}\rho\,\alpha_{dj}\,\hat\alpha_{dk}.
+\]
+This proves \eqref{eq:block}.
+
+If $m\ge1$, then by \cref{lem:inc}
+\begin{equation}\label{eq:sums}
+ \sum_{j=0}^{m-1}\alpha_{dj}\le\sum_{i=0}^{d(m-1)}\alpha_i=a_{d(m-1)+1}\le h_n,\qquad\alpha_{dj}\le\frac{a_{dj+1}}{dj+1}\le\frac{h_n}{dj+1}\quad(j\le m-1),
+\end{equation}
+and the same holds for $\hat\alpha$. In each term of \eqref{eq:block} one of $j,k$ is at least $(m-1)/2$. If it is $j$, then $dj+1\ge n/(4d)$, because $4d\bigl(\frac{d(m-1)}2+1\bigr)\ge d(m-1)+2d-1\ge n$. So the sum in \eqref{eq:block} is at most
+\[
+ \frac{4d\,h_n}n\sum_{k=0}^{m-1}\hat\alpha_{dk}+\frac{4d\,h_n}n\sum_{j=0}^{m-1}\alpha_{dj}\le\frac{8d\,h_n^2}n .
+\]
+
+It remains to add the last $r$ steps. Suppose that $r\ge1$. We have
+\begin{equation}\label{eq:rest}
+ \pi_n^\rho-\mu_n\otimes\mu_n=\pi_r^\rho*\bigl(\pi_{dm}^\rho-\mu_{dm}\otimes\mu_{dm}\bigr)+\bigl(\pi_r^\rho-\mu_r\otimes\mu_r\bigr)*(\mu_{dm}\otimes\mu_{dm}).
+\end{equation}
+The norm of the first term is bounded by the sum just estimated; for $m=0$ this term is zero. In the second term $\pi_r^\rho-\mu_r\otimes\mu_r$ is supported on $S^r\times S^r$, has marginals zero, and has values at most $C(1-\rho)$ in absolute value. As in the proof of \cref{lem:Delta}, it is equal to
+\[
+ \sum_{s,t\in S^r}c_\rho(s,t)\,(\delta_s-\delta_{s_0^r})\otimes(\delta_t-\delta_{s_0^r}),\qquad|c_\rho(s,t)|\le C(1-\rho).
+\]
+Here $\delta_s-\delta_{s_0^r}=\delta_{s_0^r}*D_g$ with $g=s_0^{-r}s$, and $\tau(g)=0$, so $g\in H$. By \eqref{eq:right} the second term in \eqref{eq:rest} has norm at most $C(1-\rho)\hat\alpha_{dm}$. Since $dm+1\le n\le d(dm+1)$,
+\begin{equation}\label{eq:restbound}
+ \hat\alpha_{dm}\le\frac{\hat a_{dm+1}}{dm+1}\le\frac{d\,h_n}n\le\frac d{h_1}\,\frac{h_n^2}n .
+\end{equation}
+This proves \eqref{eq:main}. \qed
+
+\section{Real characters}\label{sec:char}
+
+\subsection{Proof of \texorpdfstring{\cref{thm:char}}{Theorem 2}}
+Let $\chi$ be a nonzero real character of $H$. For $s\in S$ and $i\ge0$ let $f_i(s)=\chi(c_i(s))$. Since $s_0^d\in H$ and $\chi$ is invariant under conjugation by elements of $H$, we have $f_{i+d}=f_i$. By \cref{lem:H}(ii) the functions $f_0,\dots,f_{d-1}$ are not all zero. Since $f_i(s_0)=0$, a function $f_i$ that is not zero is not constant on $S$, and so its variance under $\mu$ is positive. Let $\sigma^2>0$ be the mean of the variances of $f_0,\dots,f_{d-1}$.
+
+By \eqref{eq:word} the element $X_ns_0^{-n}$ is in $H$, and
+\[
+ U_n=\chi(X_ns_0^{-n})=\sum_{i=1}^nf_{i-1}(s_i),\qquad V_n=\chi(Y_ns_0^{-n})=\sum_{i=1}^nf_{i-1}(r_i).
+\]
+The pairs $(f_{i-1}(s_i),f_{i-1}(r_i))$ are independent and bounded. The two entries have the same variance, and their covariance is $1-\rho$ times this variance. By the central limit theorem of Lindeberg, applied to linear combinations, $n^{-1/2}(U_n-\EE U_n,V_n-\EE V_n)$ converges in law to a centred Gaussian vector $(N,N')$ with variances $\sigma^2$ and correlation $1-\rho$. If the pair $(X_n,Y_n)$ is replaced by a pair with law $\mu_n\otimes\mu_n$, the limit is a pair of independent Gaussian variables with variance $\sigma^2$.
+
+For a centred Gaussian vector with correlation $q\in(-1,1)$ the two entries have the same sign with probability $\frac12+\frac1\pi\arcsin q$. For two probability measures $\norm{\nu-\nu'}_1\ge2|\nu(A)-\nu'(A)|$ for every $A$. With $A$ the event that $U_n-\EE U_n$ and $V_n-\EE V_n$ have the same sign, this gives the first claim. For the second claim let $A$ be the event $|(U_n-\EE U_n)-(V_n-\EE V_n)|\le\rho^{1/4}\sigma\sqrt n$. In the limit $n\to\infty$ its probability under $\pi_n^\rho$ is $\PP(|N-N'|\le\rho^{1/4}\sigma)$, where $N-N'$ has variance $2\rho\sigma^2$. This tends to $1$ as $\rho\to0$. For independent Gaussian variables the difference has variance $2\sigma^2$, and the probability tends to $0$. \qed
+
+\subsection{Proof of the corollaries}
+\begin{proof}[Proof of \cref{cor:dich}]
+The equivalence follows from \cref{thm:main,thm:char}. The subgroup $H$ has finite index and is finitely generated, so if it has a nonzero real character, then it maps onto $\ZZ$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{cor:strong}]
+Suppose first that $G$ has polynomial growth and $G/G''$ is finite. Let $\mu$ be a measure as in \cref{sec:intro}, and let $\chi$ be a real character of the corresponding subgroup $H$. Since $G/H$ is cyclic, $G'\subset H$. The restriction of $\chi$ to $G'$ vanishes on $G''$, so it factors through the finite group $G'/G''$ and is zero. As $G'$ has finite index in $H$, also $\chi=0$. By \cref{cor:dich} the walk is $\ell^1$-noise sensitive.
+
+Now suppose that $G/G''$ is infinite. If $G/G'$ is infinite, then $G$ has a nonzero real character, its restriction to every finite index subgroup is nonzero, and by \cref{thm:char} no walk on $G$ is $\ell^1$-noise sensitive. Suppose that $G/G'$ is finite. Then $G'$ is finitely generated and $G'/G''$ is infinite, so the complex vector space $V=\Hom(G',\mathbb C)$ has finite positive dimension. The group $G$ acts on $V$ by conjugation, and $G'$ acts trivially. So the finite abelian group $G/G'$ acts on $V$, and there are $\varphi\in V\setminus\{0\}$ and a homomorphism $\psi$ from $G$ to $\mathbb C\setminus\{0\}$, trivial on $G'$, such that $\varphi(xgx^{-1})=\psi(x)\varphi(g)$ for $x\in G$ and $g\in G'$. Let $K$ be the kernel of $\psi$. Then $K\supset G'$, and $G/K$ is a finite subgroup of $\mathbb C\setminus\{0\}$, hence cyclic, say of order $d$.
+
+We claim that $K$ has a nonzero real character. Let $T\colon K\to G'/G''$ be the transfer homomorphism. For $g\in G'$ it is given by $T(g)=\prod_xxgx^{-1}G''$, where $x$ runs through representatives of $K/G'$. As $\varphi$ is invariant under conjugation by $K$, the homomorphism $\varphi\circ T$ from $K$ to $\mathbb C$ is equal to $[K:G']\,\varphi$ on $G'$, so it is not zero. Its real or its imaginary part is a nonzero real character of $K$.
+
+It remains to find a measure for which $H=K$. Let $t\in G$ be an element whose image generates $G/K$. The group $K$ is finitely generated; let $F_0$ be a finite symmetric set that generates it and contains $e$. Put
+\[
+ S=tF_0\cup t^{1-d}F_0 .
+\]
+Since $t^d\in K$, both sets are contained in the coset $tK$. For $f\in F_0$ we have $f=t^{d-1}\cdot t^{1-d}f\in S^d$. So the semigroup generated by $S$ contains $F_0$, hence $K$, and it contains $t$. Therefore it is equal to $G$. Since $S\subset tK$, the identity can be in $S^m$ only if $d$ divides $m$, and $e\in S^d$. So the uniform measure on $S$ has period $d$, the homomorphism $\tau$ of \cref{lem:H} is the quotient map to $G/K$, and $H=K$. By \cref{thm:char} this walk is not $\ell^1$-noise sensitive.
+\end{proof}
+
+\section{Groups of polynomial growth}\label{sec:poly}
+In this section $G$ is infinite and has polynomial growth of degree $D$, and $\mu$ is symmetric. By \cref{lem:H}(iii) the set $T=S^2$ generates $H$. It is symmetric and contains $e$. The group $H$ has finite index in $G$, so it is infinite and its growth degree is also $D$. We write $|x|$ for the word length of $x\in H$ with respect to $T$, and $B_r$ for the ball of radius $r$ around $e$ in $H$. There is $c_1\in(0,1]$ such that
+\[
+ c_1r^D\le|B_r|\le c_1^{-1}r^D\qquad(r\ge1).
+\]
+The constants $c$ and $C$ depend only on $\mu$. We need the two sides of the known asymptotics $h_n=\frac D2\log n+O(1)$, the lower one for the random measures $\lambda_n^\omega$.
+
+\begin{lemma}\label{lem:upper}
+$h_n\le\frac D2\log n+C$ for $n\ge1$.
+\end{lemma}
+\begin{proof}
+The measure $\kappa=\mu*\mu$ is symmetric with $\kappa(e)>0$, and its support $T$ generates $H$. By the Gaussian upper bound of Hebisch and Saloff-Coste~\cite{HSC},
+\[
+ \mu_{2m}(x)\le C\,m^{-D/2}\exp\Bigl(-\frac{|x|^2}{Cm}\Bigr)\qquad(x\in H,\ m\ge1).
+\]
+Summation over $x$ gives $\EE|X_{2m}|\le C\sqrt m$. Let $q(x)=Z^{-1}e^{-|x|/\sqrt m}$ on $H$, where $Z$ is the normalizing constant. Then $Z\le Cm^{D/2}$, and since relative entropy is nonnegative,
+\[
+ h_{2m}\le-\EE\log q(X_{2m})=\log Z+\frac{\EE|X_{2m}|}{\sqrt m}\le\frac D2\log m+C .
+\]
+As $h_n$ is nondecreasing, the claim follows for all $n$.
+\end{proof}
+
+\begin{lemma}\label{lem:nash}
+Let $\lambda$ be a probability measure with finite support contained in one coset $xH$. Then
+\[
+ \norm{\lambda*\mu}_2^2\le\norm\lambda_2^2-c\,\norm\lambda_2^{2+4/D}.
+\]
+\end{lemma}
+\begin{proof}
+Translation on the left changes nothing, so we may assume that $\lambda$ is supported in $H$. Since $\mu$ is symmetric,
+\[
+ \norm{\lambda*\mu}_2^2=\langle\lambda*\kappa,\lambda\rangle=\norm\lambda_2^2-E,\qquad
+ E=\frac12\sum_{s\in T}\kappa(s)\,\norm{\lambda-\lambda*\delta_s}_2^2 .
+\]
+So $\norm{\lambda-\lambda*\delta_s}_2\le CE^{1/2}$ for $s\in T$, and $\norm{\lambda-\lambda*\delta_y}_2\le C|y|E^{1/2}$ for $y\in H$. Let $b_r$ be the uniform measure on $B_r$. Then $\norm{\lambda-\lambda*b_r}_2\le CrE^{1/2}$. The values of $\lambda*b_r$ are at most $1/|B_r|$, so $\norm{\lambda*b_r}_2^2\le1/|B_r|\le c_1^{-1}r^{-D}$. Put $u=\norm\lambda_2\le1$ and let $r$ be the smallest positive integer with $c_1^{-1}r^{-D}\le u^2/4$. Then $1\le r\le Cu^{-2/D}$, and
+\[
+ u\le\norm{\lambda-\lambda*b_r}_2+\norm{\lambda*b_r}_2\le Cu^{-2/D}E^{1/2}+\frac u2 .
+\]
+Hence $E\ge cu^{2+4/D}$.
+\end{proof}
+
+This argument goes back to Coulhon and Saloff-Coste~\cite{CSC}. We apply \cref{lem:nash} to $\lambda_n^\omega$, for which some of the factors in \eqref{eq:lambda} are point masses.
+
+\begin{lemma}\label{lem:lower}
+For $\varepsilon\in(0,1]$ and $n\ge0$ we have $a_n\ge\frac D2\log(\varepsilon(n+1))-C$.
+\end{lemma}
+\begin{proof}
+Let $N$ be the number of marks $*$ among $\omega_1,\dots,\omega_n$, and let $v_i=\norm{\lambda_i^\omega}_2^2$. If $\omega_{i+1}\ne*$, then $v_{i+1}=v_i$. If $\omega_{i+1}=*$, then $v_{i+1}\le v_i(1-cv_i^{2/D})$ by \cref{lem:nash}, which applies because $\lambda_i^\omega$ is supported in the coset $s_0^iH$. In this case
+\[
+ v_{i+1}^{-2/D}\ge v_i^{-2/D}\bigl(1-cv_i^{2/D}\bigr)^{-2/D}\ge v_i^{-2/D}+\frac{2c}D .
+\]
+Hence $v_n^{-2/D}\ge1+2cN/D$ and $v_n\le C(N+1)^{-D/2}$. By Jensen's inequality $\Ent(\lambda)\ge-\log\norm\lambda_2^2$ for every probability measure $\lambda$. So $\Ent(\lambda_n^\omega)\ge\frac D2\log(N+1)-C$. The variable $N$ is binomial with parameters $n$ and $\varepsilon$, and
+\[
+ \EE\log(N+1)\ge-\log\EE\frac1{N+1}=-\log\frac{1-(1-\varepsilon)^{n+1}}{\varepsilon(n+1)}\ge\log(\varepsilon(n+1)).\qedhere
+\]
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:poly}]
+Take $\varepsilon=\rho/2$ and the marks $\omega,\omega'$ of \cref{lem:marks}. Given the marks, $Y_n$ is independent of $X_n$ and has law $\lambda_n^{\omega'}$. Conditioning does not increase entropy, so
+\[
+ \Ent(Y_n\mid X_n)\ge\Ent(Y_n\mid X_n,\omega,\omega')=\EE\,\Ent(\lambda_n^{\omega'})=a_n .
+\]
+Now \eqref{eq:mi} follows from \cref{lem:upper,lem:lower}.
+
+For \eqref{eq:polyrate} let $n\ge1$. The increments $\alpha_i$ are nonincreasing, so with \cref{lem:inc}(i), \cref{lem:upper} and \cref{lem:lower}
+\[
+ \frac n2\,\alpha_n\le\sum_{i=\lfloor n/2\rfloor}^{n-1}\alpha_i=a_n-a_{\lfloor n/2\rfloor}\le h_n-a_{\lfloor n/2\rfloor}\le\frac D2\log\frac1\rho+C .
+\]
+Together with $\alpha_0\le h_1$ this gives $\alpha_n\le C\log(2/\rho)/(n+1)$ for all $n\ge0$. In the same way $\hat\alpha_n\le C/(n+1)$. We insert this in \eqref{eq:block}. With $n=dm+r$ as in \cref{sec:main},
+\[
+ \sum_{j+k=m-1}\alpha_{dj}\,\hat\alpha_{dk}\le C\log\Bigl(\frac2\rho\Bigr)\sum_{j+k=m-1}\frac1{(j+1)(k+1)}\le C\log\Bigl(\frac2\rho\Bigr)\frac{\log(n+1)}n .
+\]
+The second term in \eqref{eq:rest} is at most $C(1-\rho)\hat\alpha_{dm}\le C(1-\rho)/n$. This proves \eqref{eq:polyrate}.
+\end{proof}
+
+\begin{proof}[Proof of \cref{cor:window}]
+The first statement follows from \cref{thm:main} and \cref{lem:upper}. For the second, suppose that $n\rho_n\le K$ for infinitely many $n$. For these $n$, if $n\ge2K$, we have $\PP(X_n=Y_n)\ge(1-\rho_n)^n\ge e^{-2K}$, because with this probability no step is resampled. Under $\mu_n\otimes\mu_n$ the two entries are equal with probability $\norm{\mu_n}_2^2$. The proof of \cref{lem:lower} with $\varepsilon=1$ gives $\norm{\mu_n}_2^2\le Cn^{-D/2}$, which tends to $0$ because $G$ is infinite and so $D\ge1$. Hence the norm does not tend to $0$.
+\end{proof}
+
+\section{Examples}\label{sec:examples}
+We give a group on which noise sensitivity depends on the generating set and which is not virtually abelian, two infinite groups that are strongly noise sensitive, and exact values for the infinite dihedral group.
+
+\begin{example}\label{ex:heis}
+Let $N$ be the integer Heisenberg group, generated by $x$ and $y$, with central commutator $z=[x,y]$. Let $t$ be an involution that acts on $N$ by $x\mapsto x^{-1}$, $y\mapsto y^{-1}$, $z\mapsto z$, and let $G=N\rtimes\langle t\rangle$. This group has polynomial growth of degree $4$. It is not virtually abelian, because every finite index subgroup contains $x^k$ and $y^k$ for some $k\ge1$, and their commutator is $z^{k^2}\ne e$.
+
+The elements $t$, $xt$ and $yt$ are involutions and generate $G$. Each of them is outside $N$. So the simple random walk for the set $\{t,xt,yt\}$ has period $2$ and $H=N$. As $N$ maps onto $\ZZ$, this walk is not $\ell^1$-noise sensitive.
+
+For the generating set $\{t,xt,yt,x,x^{-1}\}$ the relation $t\cdot xt\cdot x=e$ shows that the walk is aperiodic, so $H=G$. A real character of $G$ vanishes on the involutions $t$, $xt$ and $yt$, hence on $G$. So this walk is $\ell^1$-noise sensitive, and the distance in \eqref{eq:def} is $O_\rho(\log n/n)$.
+\end{example}
+
+\begin{example}\label{ex:strong}
+Let $A$ be the group of the $3\times3$ matrices obtained from permutation matrices of even permutations by changing an even number of signs. It is isomorphic to the alternating group on four letters, and its commutator subgroup $W$ consists of the four diagonal matrices in $A$. The group $A$ acts on the free group with generators $x_1,x_2,x_3$ by permuting the generators and replacing some of them by their inverses. So it also acts on the quotients $N_1=\ZZ^3$ and $N_2$, the free nilpotent group of class $2$ with generators $x_1,x_2,x_3$. Let $G_i=N_i\rtimes A$. The group $G_1$ is a crystallographic group. The group $G_2$ has polynomial growth and is not virtually abelian, because $x_1^k$ and $x_2^k$ do not commute in $N_2$ for $k\ge1$.
+
+Both groups are infinite, and we show that $G_i/G_i''$ is finite. By \cref{cor:strong} they are then strongly $\ell^1$-noise sensitive. Let $G=G_i$ and $N=N_i$. Let $L$ be a finite index subgroup of $G$ whose image in $A$ contains $W$, and let $\chi$ be a real character of $L$. We claim that $\chi=0$. The group $M=N\cap L$ has finite index in $N$, so it contains $x_1^k,x_2^k,x_3^k$ for some $k\ge1$. The commutator subgroup $N'$ is central in $N$, so $[x_a^k,x_b^k]=[x_a,x_b]^{k^2}$, and $\chi$ vanishes on a finite index subgroup of $N'\cap M$. Hence it vanishes on $N'\cap M$. So the restriction of $\chi$ to $M$ comes from a homomorphism $\bar\chi$ of the finite index subgroup $MN'/N'$ of $N/N'=\ZZ^3$ to $\RR$, which extends to a linear form on $\RR^3$. Since $\chi$ is invariant under conjugation by $L$, this linear form is invariant under $W$. The only such form is zero. So $\chi$ vanishes on $M$, which has finite index in $L$, and $\chi=0$.
+
+For $L=G$ this shows that $G/G'$ is finite. The image of $G'$ in $A$ is $W$, so we may take $L=G'$, and $G'/G''$ is finite.
+\end{example}
+
+\begin{example}\label{ex:dih}
+Let $G$ be the infinite dihedral group, generated by two involutions $s_1$ and $s_2$. Here $D=1$. \Cref{tab:dih} shows exact values of $\delta_n=\norm{\pi_n^\rho-\mu_n\otimes\mu_n}_1$, computed in floating point arithmetic by iterating the law of $(X_n,Y_n)$; no sampling is involved. The first three walks are uniform on $\{e,s_1,s_2\}$, on $\{s_1,s_2,s_1s_2,s_2s_1\}$ and on $\{s_1,s_2,s_1s_2\}$. They are aperiodic, and $G$ has no nonzero real character. The first is treated in \cite{BB}, the second in \cite{BT}, and the third is not symmetric. For these walks $\frac{n\rho}{1-\rho}\delta_n$ changes little with $n$ and $\rho$, so \eqref{eq:main} and \eqref{eq:polyrate} seem to have the right dependence on $n$ and $\rho$ up to the logarithms. For the simple random walk on $\{s_1,s_2\}$ we have $H\cong\ZZ$, and $\delta_n$ does not tend to $0$. The lower bounds in \cref{thm:char} are $0.333$ for $\rho=0.5$ and $0.713$ for $\rho=0.1$.
+\end{example}
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{lcccccc}
+\toprule
+ & \multicolumn{2}{c}{$\rho=0.5$} & \multicolumn{2}{c}{$\rho=0.1$} & \multicolumn{2}{c}{$\rho=0.05$}\\
+Steps & $n=64$ & $n=128$ & $n=64$ & $n=128$ & $n=64$ & $n=128$\\
+\midrule
+$e,s_1,s_2$ & $0.0170$ & $0.0085$ & $0.212$ & $0.103$ & $0.461$ & $0.237$\\
+\quad times $n\rho/(1-\rho)$ & $1.09$ & $1.09$ & $1.51$ & $1.46$ & $1.55$ & $1.59$\\
+$s_1,s_2,s_1s_2,s_2s_1$ & $0.0151$ & $0.0075$ & $0.189$ & $0.091$ & $0.424$ & $0.210$\\
+\quad times $n\rho/(1-\rho)$ & $0.97$ & $0.96$ & $1.35$ & $1.30$ & $1.43$ & $1.41$\\
+$s_1,s_2,s_1s_2$ & $0.0196$ & $0.0097$ & $0.227$ & $0.107$ & $0.500$ & $0.244$\\
+\quad times $n\rho/(1-\rho)$ & $1.25$ & $1.24$ & $1.61$ & $1.52$ & $1.68$ & $1.65$\\
+$s_1,s_2$ & $0.370$ & $0.370$ & $1.037$ & $1.033$ & $1.234$ & $1.245$\\
+\bottomrule
+\end{tabular}
+\caption{The distance $\delta_n$ for four walks on the infinite dihedral group, and its product with $n\rho/(1-\rho)$ for the three walks that are noise sensitive.}\label{tab:dih}
+\end{table}
+
+\section*{Open problems}
+\begin{enumerate}
+\item Can the assumption $h_n=o(\sqrt n)$ in \cref{cor:dich} be weakened? The bound \eqref{eq:block} is a sum of products of two entropy increments, one from each side of $\Delta_\rho$, and if $h_n$ grows like $n^\gamma$ with $\gamma<1$ this sum is of order $n^{2\gamma-1}$. Under the assumption of \cref{lem:I2} the differences $D_s$ are combinations of products of any number of differences $D_g$. To use this one needs a bound for $\norm{\mu_n*D_g*D_h}_1$ that is better than the one for $\norm{\mu_n*D_g}_1$, and the entropy argument in \cref{lem:smooth} gives none. Conjecture 1.6 of~\cite{BB} on the first Grigorchuk group is a natural test case.
+\item Is $\norm{\pi_n^\rho-\mu_n\otimes\mu_n}_1=O_\rho(1/n)$ for symmetric walks on groups of polynomial growth for which $H$ has no nonzero real character? \Cref{tab:dih} suggests this for the infinite dihedral group. In \eqref{eq:polyrate} the logarithm comes from the terms of \eqref{eq:block} in which $j$ or $k$ is small compared with $n$, and there the longer of the two factors is smoothed by only one mixed difference.
+\item What is the threshold for $\rho_n$? By \cref{cor:window} it is between $1/n$ and $(\log n)^2/n$ for symmetric walks on groups of polynomial growth. For the lower bound we use only the event that no step is resampled, and in the upper bound the factor $1/\rho$ in \cref{lem:smooth} comes together with the logarithms from the entropy. Benjamini and Brieussel \cite[Section 8]{BB} suggest the condition $\rho_nn\Ent(\mu)\ge h_n$ from a comparison of entropies, which here is of order $\log n/n$. This comparison does not count the entropy of the positions of the resampled steps, and we do not know whether the condition is necessary.
+\item Do \cref{thm:main} and \cref{cor:dich} hold for measures with infinite support and finite second moment? For virtually abelian groups and aperiodic walks this is a theorem of Brieussel and Tanaka~\cite{BT}. Here finite support is used in \cref{lem:Delta}: the constants $C_g$ in \cref{lem:smooth} and the representation in \cref{lem:I2} depend on $g$, and for infinite support one needs a bound for them in terms of the length of $g$.
+\item Is every walk with finitely supported steps on an infinite group of polynomial growth entropy noise sensitive, without the assumption of symmetry? If $H$ has no nonzero real character, this follows from \cref{cor:dich} and \cite{ShmTV}, so the question concerns walks for which $H$ has one. The proof of \eqref{eq:mi} uses symmetry in the Gaussian bound of \cref{lem:upper} and in \cref{lem:nash}, where $\norm{\lambda*\mu}_2$ is expressed by $\mu*\check\mu$, whose support may generate a smaller group than $H$. If the walk has a drift, then the lower and the upper bound for the entropy also have to be compared along the drift. Gaussian bounds for centred measures that need not be symmetric are due to Alexopoulos~\cite{Alex}.
+\item Is a finitely generated group $G$, all of whose finitely supported walks have only constant bounded harmonic functions, strongly $\ell^1$-noise sensitive if $G/G''$ is finite? By \cref{cor:strong} the condition is necessary, and for groups of polynomial growth it is sufficient. In general the proof of sufficiency stops at the bound in the first problem.
+\end{enumerate}
+
+\section*{Acknowledgments and funding}
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement
+No.~101041711). It was also supported by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Convex Nexus Capital, by the
+Israel Science Foundation (grant number 2258/19 and ISF Grant 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through
+its education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Convex Nexus Capital and has a management role there. Convex Nexus Capital is included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+This work is part of the author's research project on AI systems proving mathematical problems. The questions are due to Benjamini and Brieussel~\cite{BB}, and the case of virtually abelian groups to Brieussel and Tanaka~\cite{BT}. The use of entropy increments goes back to Kaimanovich and Vershik~\cite{KV}.
+In December 2026 Codex (OpenAI) found the proof of \cref{cor:dich} for symmetric measures, with the relation $I=I^2$, the conditioning on the steps that are not resampled, and the group in \cref{ex:heis}. Claude Opus 5.6 (Anthropic) checked that proof, extended it to measures that are not symmetric, and added the bound \eqref{eq:main} with its dependence on $\rho$ and $h_n$, \cref{cor:strong}, \cref{thm:poly}, \cref{cor:window} and \cref{ex:strong}. It also wrote the text and the program for \cref{tab:dih}.
+Three earlier passes by AI systems over the proof for symmetric measures found no error. A separate instance of Claude Opus 5.6, which was given only the text of the paper, derived all the statements again, reproduced \cref{tab:dih} with its own program and found no error in the proofs. No mathematician has read the proofs. These checks are not peer review or formal verification.
+The author directed the work and is responsible for the content of the paper and for decisions concerning its dissemination.
+
+{\small
+\begin{thebibliography}{99}
+\bibitem{Alex} G. K. Alexopoulos, \emph{Random walks on discrete groups of polynomial volume growth}, Ann. Probab. 30 (2002), no. 2, 723--801. \url{https://doi.org/10.1214/aop/1023481007}
+\bibitem{Bass} H. Bass, \emph{The degree of polynomial growth of finitely generated nilpotent groups}, Proc. London Math. Soc. (3) 25 (1972), no. 4, 603--614. \url{https://doi.org/10.1112/plms/s3-25.4.603}
+\bibitem{BeT} T. B\'enard and R. Tanaka, \emph{Noise stability on hyperbolic groups}, Ann. H. Lebesgue 9 (2026), 677--689. \url{https://doi.org/10.5802/ahl.273}
+\bibitem{BB} I. Benjamini and J. Brieussel, \emph{Noise sensitivity of random walks on groups}, ALEA Lat. Am. J. Probab. Math. Stat. 20 (2023), no. 2, 1139--1164. \url{https://doi.org/10.30757/ALEA.v20-42}
+\bibitem{BDKY} I. Benjamini, H. Duminil-Copin, G. Kozma and A. Yadin, \emph{Disorder, entropy and harmonic functions}, Ann. Probab. 43 (2015), no. 5, 2332--2373. \url{https://doi.org/10.1214/14-AOP934}
+\bibitem{Blachar} G. Blachar, \emph{Small entropy doubling for random walks and polynomial growth}, preprint, 2026. arXiv:2604.08490
+\bibitem{BT} J. Brieussel and R. Tanaka, \emph{Noise sensitivity on virtually abelian groups}, preprint, 2025. arXiv:2512.08151
+\bibitem{CSC} T. Coulhon and L. Saloff-Coste, \emph{Isop\'erim\'etrie pour les groupes et les vari\'et\'es}, Rev. Mat. Iberoamericana 9 (1993), no. 2, 293--314. \url{https://doi.org/10.4171/RMI/138}
+\bibitem{Gournay} A. Gournay, \emph{Entropy, isoperimetry and the total variation profile of random walks}, preprint, 2026. arXiv:2610.16834
+\bibitem{Gromov} M. Gromov, \emph{Groups of polynomial growth and expanding maps}, Publ. Math. IH\'ES 53 (1981), 53--78. \url{https://doi.org/10.1007/BF02698687}
+\bibitem{HSC} W. Hebisch and L. Saloff-Coste, \emph{Gaussian estimates for Markov chains and random walks on groups}, Ann. Probab. 21 (1993), no. 2, 673--709. \url{https://doi.org/10.1214/aop/1176989263}
+\bibitem{KV} V. A. Kaimanovich and A. M. Vershik, \emph{Random walks on discrete groups: boundary and entropy}, Ann. Probab. 11 (1983), no. 3, 457--490. \url{https://doi.org/10.1214/aop/1176993497}
+\bibitem{Kalai} G. Kalai, \emph{Three puzzles on mathematics, computation, and games}, Proc. Int. Congress of Mathematicians, Rio de Janeiro 2018, World Scientific, 2019, 551--606. \url{https://doi.org/10.1142/9789813272880_0023}
+\bibitem{Ozawa} N. Ozawa, \emph{A functional analysis proof of Gromov's polynomial growth theorem}, Ann. Sci. \'Ec. Norm. Sup\'er. (4) 51 (2018), no. 3, 549--556. \url{https://doi.org/10.24033/asens.2360}
+\bibitem{ShmTV} Y. Shmalo, \emph{Total-variation noise sensitivity implies entropy noise sensitivity}, preprint, 2026. \url{https://doi.org/10.5281/zenodo.24715524}
+\bibitem{ShmGrig} Y. Shmalo, \emph{Noise sensitivity of the orbital Schreier-graph factors of the simple random walk on the first Grigorchuk group}, preprint, 2026. \url{https://doi.org/10.5281/zenodo.24985142}
+\bibitem{Tanaka} R. Tanaka, \emph{Noise sensitivity on affine Weyl groups}, Combin. Probab. Comput. 34 (2025), no. 5, 754--779. \url{https://doi.org/10.1017/S0963548325100126}
+\bibitem{TanakaHyp} R. Tanaka, \emph{Non-noise sensitivity for word hyperbolic groups}, Ann. Fac. Sci. Toulouse Math. (6) 33 (2024), no. 5, 1487--1510. \url{https://doi.org/10.5802/afst.1803}
+\bibitem{Zheng} T. Zheng, \emph{Asymptotic behaviors of random walks on countable groups}, Proc. Int. Congress of Mathematicians 2022, EMS Press, 2023, 3340--3365. \url{https://doi.org/10.4171/ICM2022/138}
+\end{thebibliography}}
+
+\clearpage
+\section*{Notation}
+\noindent
+\begin{tabular}{@{}p{0.17\textwidth}p{0.46\textwidth}>{\raggedright\arraybackslash}p{0.13\textwidth}>{\raggedright\arraybackslash}p{0.16\textwidth}@{}}
+\toprule
+Symbol & Meaning & Section & Definition\\
+\midrule
+$\mu$, $S$ & step distribution; its support & \cref{sec:intro} & p.~\pageref{sec:intro}\\
+$X_n$, $Y_n$, $\rho$ & walk; walk with resampled steps; probability of resampling & \cref{sec:intro} & p.~\pageref{sec:intro}\\
+$\mu_n$, $\pi_n^\rho$ & law of $X_n$; law of $(X_n,Y_n)$ & \cref{sec:intro} & p.~\pageref{sec:intro}\\
+$\norm{\cdot}_1$ & $\ell^1$ norm, twice the total variation & \cref{sec:intro} & \eqref{eq:def}\\
+$d$, $H$, $\tau$ & period; elements reached at times in $d\ZZ$; map to $\ZZ/d$ & \cref{sec:intro}, \cref{sec:H} & Lem.~\ref{lem:H}\\
+$\Ent$, $h_n$ & Shannon entropy; entropy of $\mu_n$ & \cref{sec:intro} & p.~\pageref{thm:main}\\
+real character & homomorphism to $(\RR,+)$ & \cref{sec:intro} & p.~\pageref{thm:main}\\
+$G'$, $G''$ & first and second derived subgroup & \cref{sec:intro} & p.~\pageref{cor:strong}\\
+$s_0$, $c_i(s)$ & fixed element of $S$; generators of $H$ & \cref{sec:H} & \eqref{eq:ci}\\
+$D_g$ & $\delta_g-\delta_e$ & \cref{sec:H} & \eqref{eq:Dg}\\
+$\Delta_\rho$ & $\pi_d^\rho-\mu_d\otimes\mu_d$ & \cref{sec:H} & \eqref{eq:Delta}\\
+$\omega$, $\varepsilon$, $*$ & marks; probability of the mark $*$ & \cref{sec:entropy} & p.~\pageref{eq:lambda}\\
+$\lambda_n^\omega$ & law of $X_n$ given the marks & \cref{sec:entropy} & \eqref{eq:lambda}\\
+$a_n$, $\alpha_n$ & mean entropy of $\lambda_n^\omega$; its increments & \cref{sec:entropy} & \eqref{eq:an}\\
+$\check\mu$, $\hat a_n$, $\hat\alpha_n$ & reflected law; $a_n$, $\alpha_n$ for $\check\mu$ and $\varepsilon=\frac12$ & \cref{sec:entropy} & p.~\pageref{lem:two}\\
+$D$ & growth degree of $G$ & \cref{sec:intro} & p.~\pageref{thm:poly}\\
+$T$, $\kappa$, $B_r$ & $S^2$; $\mu*\mu$; ball of radius $r$ in $H$ & \cref{sec:poly} & p.~\pageref{sec:poly}\\
+\bottomrule
+\end{tabular}
+
+\end{document}
