@@ -1,5 +1,7 @@
 # Noise sensitivity of random walks on groups of polynomial growth
 
+Zenodo: [doi:10.5281/zenodo.25565656](https://doi.org/10.5281/zenodo.25565656) (all versions).
+
 Yitzchak Shmalo
 
 A random walk on a group is noise sensitive if resampling each step with a fixed positive probability makes the old and
