@@ -18,7 +18,7 @@ first Grigorchuk group, stays open.
 
 ## Contents
 
-- `paper.tex`, `paper.pdf`: the paper.
+- `paper.tex`, [`paper.pdf`](paper.pdf): the paper.
 - `src/dihedral_exact.py`: exact joint laws for four walks on the infinite dihedral group (Table 1).
 - `src/dihedral_output.txt`: its output for n up to 128.
 
